@@ -197,7 +197,7 @@ export default function Missions() {
                 const st = STATUT_CONFIG[m.status] || STATUT_CONFIG.posted;
                 return (
                   <tr key={m.id} style={{ borderBottom: '1px solid #f0f0f0' }}>
-                    <td style={{ padding: '12px 16px', fontSize: 13, fontWeight: 600 }}>{m.title || '-'}{m.is_urgent && <span style={{ marginLeft: 6, backgroundColor: '#FEF0EE', color: '#E74C3C', fontSize: 10, padding: '2px 6px', borderRadius: 6, fontWeight: 700 }}>URGENT</span>}{m.phase_creation === 'pre_api' && <span style={{ marginLeft: 6, backgroundColor: '#FEF6E7', color: '#F5A623', fontSize: 10, padding: '2px 6px', borderRadius: 6, fontWeight: 700 }}>HORS PLATEFORME</span>}</td>
+                    <td style={{ padding: '12px 16px', fontSize: 13, fontWeight: 600 }}>{m.title || '-'}{m.is_urgent && <span style={{ marginLeft: 6, backgroundColor: '#FEF0EE', color: '#E74C3C', fontSize: 10, padding: '2px 6px', borderRadius: 6, fontWeight: 700 }}>URGENT</span>}{m.phase_creation === 'pre_api' && <span style={{ marginLeft: 6, backgroundColor: '#FEF6E7', color: '#F5A623', fontSize: 10, padding: '2px 6px', borderRadius: 6, fontWeight: 700 }}>HORS PLATEFORME</span>}{m.status === 'posted' && m.artisans_alertes === 0 && <span title="Aucun artisan validé dans ce métier et cette commune : personne n'a été prévenu" style={{ marginLeft: 6, backgroundColor: '#FEF0EE', color: '#B42318', fontSize: 10, padding: '2px 6px', borderRadius: 6, fontWeight: 700 }}>AUCUN ARTISAN</span>}</td>
                     <td style={{ padding: '12px 16px', fontSize: 13 }}>{m.client?.full_name || '-'}</td>
                     <td style={{ padding: '12px 16px', fontSize: 13 }}>{m.artisan?.full_name || <span style={{ color: '#aaa' }}>Non assigné</span>}</td>
                     <td style={{ padding: '12px 16px', fontSize: 13 }}>{m.specialty || '-'}</td>
@@ -286,6 +286,8 @@ export default function Missions() {
             {[
               ['Statut', <span style={{ backgroundColor: STATUT_CONFIG[selected.status]?.bg, color: STATUT_CONFIG[selected.status]?.color, padding: '3px 10px', borderRadius: 10, fontSize: 12, fontWeight: 700 }}>{STATUT_CONFIG[selected.status]?.label}</span>],
               ['Client', selected.client?.full_name || '-'],
+              ['Téléphone client', selected.client?.phone ? <a href={'tel:' + selected.client.phone} style={{ color: '#1D9E75', fontWeight: 600 }}>{selected.client.phone}</a> : '-'],
+              ['Artisans prévenus', selected.artisans_alertes === null || selected.artisans_alertes === undefined ? '-' : selected.artisans_alertes === 0 ? <span style={{ color: '#B42318', fontWeight: 700 }}>Aucun (pas d'artisan dans ce métier / cette commune)</span> : selected.artisans_alertes + ' (cloche, notification et SMS)'],
               ['Artisan', selected.artisan?.full_name || 'Non assigné'],
               ['Spécialité', selected.specialty || '-'],
               ['Commune', selected.commune || '-'],
